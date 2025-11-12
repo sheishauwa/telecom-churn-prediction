@@ -1,0 +1,100 @@
+# Telecom Customer Churn Prediction
+
+## Overview
+Predict which telecom customers are likely to churn (leave).  
+Includes data exploration, preprocessing, training models, evaluation, and a REST API.
+
+## Repository Structure
+telecom-churn-prediction/
+│
+├── data/
+│ └── Telco-Customer-Churn.csv # Dataset CSV
+│
+├── notebooks/
+│ └── churn_prediction.ipynb # Jupyter/Colab notebook
+│
+├── app/
+│ └── app.py # FastAPI app
+│
+├── models/
+│ └── best_churn_model.joblib # Saved model pipeline
+│
+├── requirements.txt # Python packages
+└── README.md # This file
+
+
+## Dataset
+- `data/Telco-Customer-Churn.csv`
+- Target column: `Churn` (Yes/No)
+
+## Notebook
+- `notebooks/churn_prediction.ipynb` includes:
+  - Data cleaning & EDA
+  - Feature encoding
+  - Train models: Logistic Regression, Random Forest, XGBoost
+  - Model evaluation (accuracy, precision, recall, F1, ROC-AUC)
+  - Hyperparameter tuning
+  - Save best model pipeline
+
+## Model
+- Saved in `models/best_churn_model.joblib`
+- Includes preprocessing + classifier
+
+## API
+- FastAPI app: `app/app.py`
+- Endpoints:
+  - `/` : Health check
+  - `/predict` : Predict churn from JSON input
+
+### Example JSON Request
+```json
+{
+  "__root__": {
+    "gender":"Female",
+    "SeniorCitizen":0,
+    "Partner":"Yes",
+    "Dependents":"No",
+    "tenure":12,
+    "PhoneService":"Yes",
+    "MultipleLines":"No",
+    "InternetService":"DSL",
+    "Contract":"Month-to-month",
+    "MonthlyCharges":70.35,
+    "TotalCharges":843.5
+  }
+}
+
+##Example Response
+{
+  "predictions": [
+    {
+      "prediction": 0,
+      "probability": 0.2345
+    }
+  ]
+}
+
+##Installation
+cd telecom-churn-prediction
+pip install -r requirements.txt
+
+##Run Notebook
+Open notebooks/churn_prediction.ipynb in Jupyter or Colab
+Run all cells
+
+##Run API (Colab Example)
+from pyngrok import ngrok
+!uvicorn app.app:app --host 0.0.0.0 --port 8000
+public_url = ngrok.connect(8000)
+print("API URL:", public_url)
+
+# Concepts Covered
+# 1. Supervised learning (classification)
+# 2. Feature engineering & preprocessing
+# 3. Model evaluation (accuracy, precision, recall, F1, ROC-AUC)
+# 4. Hyperparameter tuning (GridSearchCV / Optuna)
+# 5. Deployment via FastAPI
+
+
+
+
